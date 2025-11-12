@@ -1,0 +1,33 @@
+[project]
+name = "profiling_tutorial"
+version = "0.1.0"
+description = "A tutorial on profiling python code for performance"
+authors = [
+    {name = "Gavin Medley", email = "gavin.medley@lasp.colorado.edu"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-profiling"
+]
+
+[tool.poetry]
+packages = [
+    { include = "profiling_tutorial" }
+]
+
+[tool.poetry.group.dev.dependencies]
+memory-profiler = "*"
+psutil = "*"  # Speeds up memory-profiler
+pytest-profiling = "*"
+ruff = "*"
+snakeviz = "*"  # Visualization for time profiling
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
