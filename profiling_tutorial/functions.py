@@ -34,6 +34,16 @@ class ParticularObject:
         pass
 
 
+def _get_particular_object(name: str, size: int) -> ParticularObject:
+    """Get a particular object (singleton)"""
+    key = f"{name}{size}"
+    if key in PARTICULAR_CACHE:
+        return PARTICULAR_CACHE[key]
+    else:
+        obj = ParticularObject(name, size)
+        PARTICULAR_CACHE[key] = obj
+        return obj
+
 # @profile
 def generate_particular_objects(n_objects: int, names: list[str], sizes: list[int]) -> list[ParticularObject]:
     """Generate a list of particular objects"""
@@ -43,6 +53,6 @@ def generate_particular_objects(n_objects: int, names: list[str], sizes: list[in
         size_idx = random.randint(0, len(sizes) - 1)
         name = names[name_idx]
         size = sizes[size_idx]
-        obj = ParticularObject(name, size)
+        obj = _get_particular_object(name, size)
         objects.append(obj)
     return objects
